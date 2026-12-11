@@ -71,7 +71,17 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git submodule update --init --depth 1
       - name: Build patched RADV and title, inspect ELF and FSELF
+        env:
+          PS5LM_PREBUILT_UI: 'ON'
         run: scripts/test-native-build.sh
+      - name: Upload the title folder
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: PS5LM-title
+          path: |
+            build/app-ps5/title
+            build/native-ci/result.json
+          if-no-files-found: error
       - name: State the full-build validation boundary
         if: always()
         run: |
